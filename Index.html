@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum Panini Mundial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:#E8002D;--gold:#F5C518;--dark:#0A0A0F;
+    --panel:#13131A;--border:#2A2A38;--green:#00C853;
+    --text:#F0F0F5;--muted:#6B6B80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden}
+
+header{background:linear-gradient(135deg,#0A0A0F 0%,#1a0510 50%,#0A0A0F 100%);border-bottom:3px solid var(–red);padding:18px 20px 14px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 40px rgba(232,0,45,0.25)}
+.header-logo-row{display:flex;justify-content:center;margin-bottom:6px}
+.wc-logo{height:85px;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(245,197,24,0.45));animation:floatLogo 3s ease-in-out infinite}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.header-title{font-family:‘Bebas Neue’,sans-serif;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:4px;color:var(–gold);text-shadow:0 0 30px rgba(245,197,24,0.4),2px 2px 0 rgba(0,0,0,0.8);line-height:1}
+.header-sub{font-family:‘Barlow Condensed’,sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:5px;color:var(–red);text-transform:uppercase;margin-top:3px}
+.progress-wrap{max-width:900px;margin:12px auto 0}
+.progress-info{display:flex;justify-content:space-between;margin-bottom:5px;font-family:‘Barlow Condensed’,sans-serif;font-size:0.82rem;letter-spacing:1px;color:var(–muted)}
+.progress-count{color:var(–gold);font-weight:700;font-size:1rem}
+.progress-bar-bg{height:7px;background:var(–border);border-radius:99px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(–red),var(–gold));border-radius:99px;transition:width 0.5s;width:0%}
+
+.toolbar{max-width:900px;margin:14px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.input-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+input[type=“text”],input[type=“number”]{background:var(–panel);border:2px solid var(–border);color:var(–text);font-family:‘Barlow Condensed’,sans-serif;font-size:1rem;padding:8px 11px;border-radius:8px;outline:none;transition:border-color 0.2s}
+input:focus{border-color:var(–gold)!important}
+input[type=“number”]::-webkit-inner-spin-button{opacity:0.5}
+.inp-code{width:85px;text-transform:uppercase}
+.inp-num{width:75px}
+.sep{color:var(–muted);font-family:‘Barlow Condensed’;font-size:0.95rem}
+.btn{font-family:‘Barlow Condensed’,sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 16px;border:none;border-radius:8px;cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.btn-primary{background:var(–red);color:#fff}.btn-primary:hover{background:#ff1a3d;transform:translateY(-1px)}
+.btn-secondary{background:var(–panel);color:var(–text);border:2px solid var(–border)}.btn-secondary:hover{border-color:var(–muted)}
+.btn-gold{background:var(–gold);color:var(–dark)}.btn-gold:hover{background:#ffd43b}
+.btn-danger{background:transparent;color:var(–red);border:2px solid var(–red)}.btn-danger:hover{background:rgba(232,0,45,0.1)}
+
+.stats-row{max-width:900px;margin:12px auto;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-card{background:var(–panel);border:2px solid var(–border);border-radius:10px;padding:10px 14px;text-align:center}
+.stat-value{font-family:‘Bebas Neue’,sans-serif;font-size:1.8rem;letter-spacing:2px;line-height:1}
+.stat-value.gold{color:var(–gold)}.stat-value.red{color:var(–red)}.stat-value.green{color:var(–green)}
+.stat-label{font-family:‘Barlow Condensed’,sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(–muted);margin-top:2px}
+
+.filter-tabs{max-width:900px;margin:0 auto 10px;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-family:‘Barlow Condensed’,sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:5px 13px;border-radius:99px;border:2px solid var(–border);background:transparent;color:var(–muted);cursor:pointer;transition:all 0.15s}
+.tab.active{background:var(–red);border-color:var(–red);color:white}
+.tab:hover:not(.active){border-color:var(–muted);color:var(–text)}
+
+.country-filter-wrap{max-width:900px;margin:0 auto 10px;padding:0 16px}
+.country-filter-label{font-family:‘Barlow Condensed’,sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(–muted);margin-bottom:6px}
+.country-grid{display:flex;flex-wrap:wrap;gap:5px}
+.country-btn{display:flex;align-items:center;gap:4px;background:var(–panel);border:2px solid var(–border);border-radius:7px;padding:5px 8px;cursor:pointer;transition:all 0.15s;font-family:‘Barlow Condensed’,sans-serif;font-size:0.76rem;font-weight:600;color:var(–muted);white-space:nowrap}
+.country-btn:hover{border-color:var(–gold);color:var(–text)}
+.country-btn.active{background:rgba(245,197,24,0.12);border-color:var(–gold);color:var(–gold)}
+.country-btn-all{background:var(–panel);border:2px solid var(–border);border-radius:7px;padding:5px 12px;cursor:pointer;font-family:‘Barlow Condensed’,sans-serif;font-size:0.76rem;font-weight:700;letter-spacing:1px;color:var(–muted);transition:all 0.15s}
+.country-btn-all.active{background:rgba(232,0,45,0.12);border-color:var(–red);color:var(–red)}
+
+.search-wrap{max-width:900px;margin:0 auto 10px;padding:0 16px}
+.search-wrap input{width:100%;background:var(–panel);border:2px solid var(–border);color:var(–text);font-family:‘Barlow’,sans-serif;font-size:0.9rem;padding:9px 13px;border-radius:8px;outline:none;transition:border-color 0.2s}
+.search-wrap input::placeholder{color:var(–muted)}
+
+.legend{max-width:900px;margin:0 auto 10px;padding:0 16px;display:flex;gap:14px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-family:‘Barlow Condensed’,sans-serif;font-size:0.73rem;letter-spacing:1px;color:var(–muted)}
+.ldot{width:11px;height:11px;border-radius:3px;border:2px solid}
+.ldot.n{border-color:var(–border);background:var(–panel)}
+.ldot.c{border-color:var(–green);background:rgba(0,200,83,0.12)}
+.ldot.d{border-color:var(–gold);background:rgba(245,197,24,0.1)}
+
+.sections{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.section{margin-bottom:22px}
+.section-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:7px;border-bottom:2px solid var(–border);cursor:pointer;user-select:none}
+.section-flag{font-size:1.2rem;line-height:1}
+.section-name{font-family:‘Barlow Condensed’,sans-serif;font-size:0.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(–text);flex:1}
+.section-badge{font-family:‘Barlow Condensed’,sans-serif;font-size:0.7rem;color:var(–muted);background:var(–border);padding:2px 6px;border-radius:4px}
+.section-progress{font-family:‘Barlow Condensed’,sans-serif;font-size:0.8rem;color:var(–muted)}
+.section-progress.complete{color:var(–green)}
+.section-toggle{color:var(–muted);font-size:0.75rem;transition:transform 0.2s}
+.section.collapsed .section-toggle{transform:rotate(-90deg)}
+.section.collapsed .sticker-grid{display:none}
+
+.sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px}
+.sticker{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(–panel);border:2px solid var(–border);border-radius:6px;cursor:pointer;transition:all 0.15s;position:relative;user-select:none}
+.sticker:hover{border-color:var(–gold);transform:scale(1.07);z-index:2}
+.st-code{font-family:‘Barlow Condensed’,sans-serif;font-size:0.62rem;font-weight:700;color:var(–muted);line-height:1}
+.st-num{font-family:‘Barlow Condensed’,sans-serif;font-size:1rem;font-weight:700;color:var(–text);line-height:1;margin-top:1px}
+.sticker.collected{background:rgba(0,200,83,0.12);border-color:var(–green)}
+.sticker.collected .st-num{color:var(–green);text-decoration:line-through;text-decoration-color:var(–green)}
+.sticker.collected .st-code{color:var(–green);opacity:0.6}
+.sticker.collected::after{content:‘✓’;position:absolute;top:2px;right:4px;font-size:0.48rem;color:var(–green);font-weight:900}
+.sticker.duplicate{background:rgba(245,197,24,0.1);border-color:var(–gold)}
+.sticker.duplicate .st-num{color:var(–gold)}
+.sticker.duplicate::after{content:‘2x’;position:absolute;top:2px;right:3px;font-size:0.46rem;color:var(–gold);font-weight:900}
+
+.toast{position:fixed;bottom:20px;right:20px;background:var(–panel);border:2px solid var(–green);color:var(–text);font-family:‘Barlow Condensed’,sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:1px;padding:10px 16px;border-radius:10px;z-index:999;transform:translateY(80px);opacity:0;transition:all 0.3s cubic-bezier(.4,0,.2,1)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.error{border-color:var(–red)}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(–panel);border:2px solid var(–border);border-radius:14px;padding:20px;max-width:460px;width:100%}
+.modal h3{font-family:‘Bebas Neue’,sans-serif;font-size:1.35rem;letter-spacing:2px;color:var(–gold);margin-bottom:9px}
+.modal p{font-size:0.8rem;color:var(–muted);margin-bottom:9px;line-height:1.5}
+.modal textarea{width:100%;background:var(–dark);border:2px solid var(–border);color:var(–text);font-family:‘Barlow’,sans-serif;font-size:0.85rem;padding:9px;border-radius:8px;outline:none;resize:vertical;min-height:90px;margin-bottom:10px}
+.modal textarea:focus{border-color:var(–gold)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.empty-msg{text-align:center;color:var(–muted);font-family:‘Barlow Condensed’,sans-serif;font-size:1rem;letter-spacing:1px;padding:40px}
+
+@media(max-width:500px){
+.sticker-grid{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}
+.st-num{font-size:0.88rem}
+.toolbar{flex-direction:column}
+.input-row{width:100%}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="header-logo-row">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/2026_FIFA_World_Cup_logo.svg/800px-2026_FIFA_World_Cup_logo.svg.png" alt="FIFA World Cup 2026" class="wc-logo" onerror="this.style.display='none'">
+  </div>
+  <div class="header-title">ÁLBUM PANINI MUNDIAL 2026</div>
+  <div class="header-sub">USA · CANADA · MEXICO — 48 Selecciones · 980 Láminas</div>
+  <div class="progress-wrap">
+    <div class="progress-info"><span>PROGRESO</span><span class="progress-count" id="progressCount">0 / 980</span></div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="input-row">
+    <input type="text" id="inputCode" class="inp-code" placeholder="Cód (COL)" maxlength="4">
+    <input type="number" id="inputNum" class="inp-num" placeholder="# (5)" min="1" max="20">
+    <span class="sep">o rango</span>
+    <input type="number" id="inputFrom" class="inp-num" placeholder="De" min="1" max="20">
+    <span class="sep">—</span>
+    <input type="number" id="inputTo" class="inp-num" placeholder="A" min="1" max="20">
+    <button class="btn btn-primary" onclick="addStickers()">Marcar</button>
+  </div>
+  <div class="input-row" style="gap:8px">
+    <button class="btn btn-secondary" onclick="openImport()">Importar lista</button>
+    <button class="btn btn-secondary" onclick="exportList()">Exportar</button>
+    <button class="btn btn-danger" onclick="resetAll()">Reiniciar</button>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-value gold" id="statTotal">0</div><div class="stat-label">Conseguidas</div></div>
+  <div class="stat-card"><div class="stat-value red" id="statMissing">980</div><div class="stat-label">Faltantes</div></div>
+  <div class="stat-card"><div class="stat-value green" id="statDupes">0</div><div class="stat-label">Repetidas</div></div>
+</div>
+
+<div class="filter-tabs">
+  <button class="tab active" onclick="setFilter('all',this)">Todas</button>
+  <button class="tab" onclick="setFilter('missing',this)">Faltantes</button>
+  <button class="tab" onclick="setFilter('collected',this)">Conseguidas</button>
+  <button class="tab" onclick="setFilter('duplicate',this)">Repetidas</button>
+</div>
+
+<div class="country-filter-wrap">
+  <div class="country-filter-label">Filtrar por país / sección</div>
+  <div class="country-grid" id="countryGrid"></div>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="Buscar equipo (COL, Argentina, Grupo I…)" oninput="renderAll()">
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="ldot n"></div>Sin conseguir (1 clic = marcar)</div>
+  <div class="legend-item"><div class="ldot c"></div>Conseguida (2 clics = repetida)</div>
+  <div class="legend-item"><div class="ldot d"></div>Repetida (3 clics = quitar)</div>
+</div>
+
+<div class="sections" id="sectionsContainer"></div>
+
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <h3>Importar Láminas</h3>
+    <p>Escribe los códigos con número separados por comas o espacios.<br>
+    Ejemplos:<br>
+    • Lámina suelta: <strong>COL1</strong> o <strong>ARG15</strong><br>
+    • Rango: <strong>COL1-COL20</strong> o <strong>BRA1-15</strong><br>
+    • Varias: <strong>COL1, ARG3, BRA1-15, MEX7</strong></p>
+    <textarea id="importText" placeholder="COL1, COL5, ARG1-ARG20, BRA3, MEX1-MEX20..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeImport()">Cancelar</button>
+      <button class="btn btn-gold" onclick="doImport()">Importar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+// ÁLBUM PANINI FIFA WORLD CUP 2026 — 980 LÁMINAS
+// Estructura real: 9 Intro + 11 Museo + 48 equipos x 20
+// Ordenado por grupos del torneo
+// ══════════════════════════════════════════════════
+const SECTIONS = [
+  {id:"INT", name:"Introducción",          flag:"🏆", count:9,  group:"INTRO"},
+  {id:"MUS", name:"Museo FIFA / Historia", flag:"🥇", count:11, group:"INTRO"},
+  // GRUPO A
+  {id:"USA", name:"Estados Unidos",        flag:"🇺🇸", count:20, group:"A"},
+  {id:"UZB", name:"Uzbekistán",            flag:"🇺🇿", count:20, group:"A"},
+  {id:"PAN", name:"Panamá",                flag:"🇵🇦", count:20, group:"A"},
+  {id:"ALG", name:"Argelia",               flag:"🇩🇿", count:20, group:"A"},
+  // GRUPO B
+  {id:"ARG", name:"Argentina",             flag:"🇦🇷", count:20, group:"B"},
+  {id:"CHL", name:"Chile",                 flag:"🇨🇱", count:20, group:"B"},
+  {id:"MAR", name:"Marruecos",             flag:"🇲🇦", count:20, group:"B"},
+  {id:"IRQ", name:"Iraq",                  flag:"🇮🇶", count:20, group:"B"},
+  // GRUPO C
+  {id:"MEX", name:"México",                flag:"🇲🇽", count:20, group:"C"},
+  {id:"EGY", name:"Egipto",                flag:"🇪🇬", count:20, group:"C"},
+  {id:"NZL", name:"Nueva Zelanda",         flag:"🇳🇿", count:20, group:"C"},
+  {id:"HAI", name:"Haití",                 flag:"🇭🇹", count:20, group:"C"},
+  // GRUPO D
+  {id:"BRA", name:"Brasil",                flag:"🇧🇷", count:20, group:"D"},
+  {id:"NOR", name:"Noruega",               flag:"🇳🇴", count:20, group:"D"},
+  {id:"GHA", name:"Ghana",                 flag:"🇬🇭", count:20, group:"D"},
+  {id:"JOR", name:"Jordania",              flag:"🇯🇴", count:20, group:"D"},
+  // GRUPO E
+  {id:"FRA", name:"Francia",               flag:"🇫🇷", count:20, group:"E"},
+  {id:"CIV", name:"Costa de Marfil",       flag:"🇨🇮", count:20, group:"E"},
+  {id:"TUN", name:"Túnez",                 flag:"🇹🇳", count:20, group:"E"},
+  {id:"CPV", name:"Cabo Verde",            flag:"🇨🇻", count:20, group:"E"},
+  // GRUPO F
+  {id:"ENG", name:"Inglaterra",            flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", count:20, group:"F"},
+  {id:"SEN", name:"Senegal",               flag:"🇸🇳", count:20, group:"F"},
+  {id:"AUS", name:"Australia",             flag:"🇦🇺", count:20, group:"F"},
+  {id:"PRY", name:"Paraguay",              flag:"🇵🇾", count:20, group:"F"},
+  // GRUPO G
+  {id:"ESP", name:"España",                flag:"🇪🇸", count:20, group:"G"},
+  {id:"TUR", name:"Turquía",               flag:"🇹🇷", count:20, group:"G"},
+  {id:"RSA", name:"Sudáfrica",             flag:"🇿🇦", count:20, group:"G"},
+  {id:"CUW", name:"Curazao",               flag:"🇨🇼", count:20, group:"G"},
+  // GRUPO H
+  {id:"GER", name:"Alemania",              flag:"🇩🇪", count:20, group:"H"},
+  {id:"SCO", name:"Escocia",               flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", count:20, group:"H"},
+  {id:"KSA", name:"Arabia Saudita",        flag:"🇸🇦", count:20, group:"H"},
+  {id:"QAT", name:"Catar",                 flag:"🇶🇦", count:20, group:"H"},
+  // GRUPO I
+  {id:"POR", name:"Portugal",              flag:"🇵🇹", count:20, group:"I"},
+  {id:"COL", name:"Colombia",              flag:"🇨🇴", count:20, group:"I"},
+  {id:"CDR", name:"Congo DR",              flag:"🇨🇩", count:20, group:"I"},
+  {id:"CZE", name:"Rep. Checa",            flag:"🇨🇿", count:20, group:"I"},
+  // GRUPO J
+  {id:"NED", name:"Países Bajos",          flag:"🇳🇱", count:20, group:"J"},
+  {id:"AUT", name:"Austria",               flag:"🇦🇹", count:20, group:"J"},
+  {id:"ECU", name:"Ecuador",               flag:"🇪🇨", count:20, group:"J"},
+  {id:"BIH", name:"Bosnia y Herzegovina",  flag:"🇧🇦", count:20, group:"J"},
+  // GRUPO K
+  {id:"BEL", name:"Bélgica",               flag:"🇧🇪", count:20, group:"K"},
+  {id:"SWE", name:"Suecia",                flag:"🇸🇪", count:20, group:"K"},
+  {id:"IRN", name:"Irán",                  flag:"🇮🇷", count:20, group:"K"},
+  {id:"URU", name:"Uruguay",               flag:"🇺🇾", count:20, group:"K"},
+  // GRUPO L
+  {id:"JPN", name:"Japón",                 flag:"🇯🇵", count:20, group:"L"},
+  {id:"CAN", name:"Canadá",                flag:"🇨🇦", count:20, group:"L"},
+  {id:"KOR", name:"Corea del Sur",         flag:"🇰🇷", count:20, group:"L"},
+  {id:"CRO", name:"Croacia",               flag:"🇭🇷", count:20, group:"L"},
+  // PLAYOFFS (6 equipos extra en multi-sets)
+  {id:"SUI", name:"Suiza",                 flag:"🇨🇭", count:20, group:"PLAYOFF"},
+  {id:"SWZ", name:"Suecia (playoff)",      flag:"🇸🇪", count:20, group:"PLAYOFF"},
+];
+
+const TOTAL = 980;
+let collected = new Set(), duplicates = new Set();
+let currentFilter = 'all', currentCountry = 'all';
+
+function save(){localStorage.setItem('p26c',JSON.stringify([...collected]));localStorage.setItem('p26d',JSON.stringify([...duplicates]))}
+function load(){try{const c=localStorage.getItem('p26c'),d=localStorage.getItem('p26d');if(c)collected=new Set(JSON.parse(c));if(d)duplicates=new Set(JSON.parse(d))}catch(e){}}
+function K(code,num){return code.toUpperCase()+num}
+
+function toggleSticker(k){
+  if(!collected.has(k)){collected.add(k);duplicates.delete(k)}
+  else if(!duplicates.has(k)){duplicates.add(k)}
+  else{collected.delete(k);duplicates.delete(k)}
+  save();updateStats();updateEl(k)
+}
+function updateEl(k){
+  const el=document.getElementById('s-'+k);
+  if(!el)return;
+  el.className='sticker'+(duplicates.has(k)?' duplicate':collected.has(k)?' collected':'')
+}
+
+function addStickers(){
+  const code=document.getElementById('inputCode').value.trim().toUpperCase();
+  const single=document.getElementById('inputNum').value.trim();
+  const from=document.getElementById('inputFrom').value.trim();
+  const to=document.getElementById('inputTo').value.trim();
+  if(!code){showToast('Ingresa el código del equipo (ej: COL)',true);return}
+  const sec=SECTIONS.find(s=>s.id===code);
+  if(!sec){showToast('Código no encontrado: '+code+'. Revisa la lista.',true);return}
+  let nums=[];
+  if(single){
+    const n=parseInt(single);
+    if(n>=1&&n<=sec.count)nums.push(n);
+    else{showToast('Número inválido para '+code+' (1–'+sec.count+')',true);return}
+  }else if(from&&to){
+    const f=parseInt(from),t=parseInt(to);
+    if(f<1||t>sec.count||f>t){showToast('Rango inválido (1–'+sec.count+')',true);return}
+    for(let i=f;i<=t;i++)nums.push(i)
+  }else{
+    for(let i=1;i<=sec.count;i++)nums.push(i)
+  }
+  let added=0;
+  nums.forEach(n=>{const k=K(code,n);if(!collected.has(k)){collected.add(k);added++}});
+  save();updateStats();renderAll();
+  ['inputCode','inputNum','inputFrom','inputTo'].forEach(id=>document.getElementById(id).value='');
+  showToast(added?'✓ '+added+' lámina'+(added>1?'s':'')+' de '+code+' marcada'+(added>1?'s':''):'Ya tenías esas láminas')
+}
+
+function updateStats(){
+  const c=collected.size,d=duplicates.size,m=TOTAL-c;
+  document.getElementById('statTotal').textContent=c;
+  document.getElementById('statMissing').textContent=m;
+  document.getElementById('statDupes').textContent=d;
+  document.getElementById('progressCount').textContent=c+' / '+TOTAL;
+  document.getElementById('progressBar').style.width=((c/TOTAL)*100).toFixed(1)+'%'
+}
+
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderAll()}
+
+function buildCountryFilter(){
+  const grid=document.getElementById('countryGrid');
+  const ab=document.createElement('button');ab.className='country-btn-all active';ab.id='cbtn-all';
+  ab.textContent='🌐 Todos';ab.onclick=()=>selectCountry('all');grid.appendChild(ab);
+  SECTIONS.forEach(sec=>{
+    const btn=document.createElement('button');btn.className='country-btn';btn.id='cbtn-'+sec.id;
+    btn.innerHTML='<span>'+sec.flag+'</span>'+sec.id;btn.title=sec.name;
+    btn.onclick=()=>selectCountry(sec.id);grid.appendChild(btn)
+  })
+}
+function selectCountry(id){
+  currentCountry=id;
+  document.querySelectorAll('.country-btn,.country-btn-all').forEach(b=>b.classList.remove('active'));
+  document.getElementById('cbtn-'+id)?.classList.add('active');renderAll()
+}
+
+function renderAll(){
+  const search=document.getElementById('searchInput').value.toLowerCase().trim();
+  const container=document.getElementById('sectionsContainer');container.innerHTML='';
+  let anyVisible=false;
+  const vis=currentCountry==='all'?SECTIONS:SECTIONS.filter(s=>s.id===currentCountry);
+  vis.forEach(sec=>{
+    let stickers=[];
+    for(let n=1;n<=sec.count;n++){
+      const k=K(sec.id,n),isCol=collected.has(k),isDup=duplicates.has(k);
+      if(currentFilter==='missing'&&isCol)continue;
+      if(currentFilter==='collected'&&!isCol)continue;
+      if(currentFilter==='duplicate'&&!isDup)continue;
+      if(search&&!sec.id.toLowerCase().includes(search)&&!sec.name.toLowerCase().includes(search)&&!('grupo '+sec.group.toLowerCase()).includes(search)&&!String(n).includes(search))continue;
+      stickers.push({k,n,isCol,isDup})
+    }
+    if(!stickers.length)return;
+    anyVisible=true;
+    const secCol=[...collected].filter(k=>k.startsWith(sec.id)&&!isNaN(parseInt(k.slice(sec.id.length)))).length;
+    const secPct=((secCol/sec.count)*100).toFixed(0),isComplete=secCol===sec.count;
+    const badge=sec.group==='INTRO'?'INTRO':sec.group==='PLAYOFF'?'PLAYOFF':'GRUPO '+sec.group;
+    const secEl=document.createElement('div');secEl.className='section';
+    secEl.innerHTML=`<div class="section-header" onclick="this.parentElement.classList.toggle('collapsed')">
+      <span class="section-flag">${sec.flag}</span>
+      <span class="section-name">${sec.name}</span>
+      <span class="section-badge">${badge}</span>
+      <span class="section-progress ${isComplete?'complete':''}">${secCol}/${sec.count} (${secPct}%)</span>
+      <span class="section-toggle">▼</span>
+    </div><div class="sticker-grid"></div>`;
+    container.appendChild(secEl);
+    const grid=secEl.querySelector('.sticker-grid');
+    stickers.forEach(({k,n,isCol,isDup})=>{
+      const el=document.createElement('div');el.id='s-'+k;
+      el.className='sticker'+(isDup?' duplicate':isCol?' collected':'');
+      el.title=sec.id+n+' — '+sec.name;
+      el.innerHTML='<span class="st-code">'+sec.id+'</span><span class="st-num">'+n+'</span>';
+      el.onclick=()=>toggleSticker(k);grid.appendChild(el)
+    })
+  });
+  if(!anyVisible)container.innerHTML='<div class="empty-msg">No se encontraron láminas.</div>'
+}
+
+function openImport(){document.getElementById('importModal').classList.add('open')}
+function closeImport(){document.getElementById('importModal').classList.remove('open');document.getElementById('importText').value=''}
+function doImport(){
+  const raw=document.getElementById('importText').value;let added=0;
+  const tokens=raw.toUpperCase().split(/[\s,;\n]+/);
+  tokens.forEach(tok=>{
+    tok=tok.trim();if(!tok)return;
+    const rm=tok.match(/^([A-Z]{2,4})(\d+)-(?:[A-Z]{2,4})?(\d+)$/);
+    const sm=tok.match(/^([A-Z]{2,4})(\d+)$/);
+    if(rm){
+      const[,code,f,t]=rm,sec=SECTIONS.find(s=>s.id===code);if(!sec)return;
+      for(let i=parseInt(f);i<=parseInt(t)&&i<=sec.count;i++){const k=K(code,i);if(!collected.has(k)){collected.add(k);added++}}
+    }else if(sm){
+      const[,code,num]=sm,sec=SECTIONS.find(s=>s.id===code);if(!sec)return;
+      const n=parseInt(num);if(n>=1&&n<=sec.count){const k=K(code,n);if(!collected.has(k)){collected.add(k);added++}}
+    }
+  });
+  save();updateStats();renderAll();closeImport();
+  showToast('✓ '+added+' lámina'+(added!==1?'s':'')+' importada'+(added!==1?'s':''))
+}
+function exportList(){
+  const lines=[];
+  SECTIONS.forEach(sec=>{
+    const nums=[];for(let i=1;i<=sec.count;i++)if(collected.has(K(sec.id,i)))nums.push(i);
+    if(nums.length)lines.push(sec.id+' ('+sec.name+'): '+nums.join(', '))
+  });
+  const txt=lines.length?lines.join('\n'):'(ninguna lámina conseguida aún)';
+  const blob=new Blob(['Álbum Panini Mundial 2026\n'+'='.repeat(40)+'\n'+txt],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='panini2026.txt';a.click()
+}
+function resetAll(){
+  if(!confirm('¿Seguro? Se perderá todo el progreso.'))return;
+  collected.clear();duplicates.clear();save();updateStats();renderAll();showToast('Álbum reiniciado')
+}
+
+let toastTimer;
+function showToast(msg,err=false){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(err?' error':'');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500)
+}
+
+document.getElementById('inputNum').addEventListener('keydown',e=>{if(e.key==='Enter')addStickers()});
+document.getElementById('inputCode').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('inputNum').focus()});
+
+load();buildCountryFilter();updateStats();renderAll();
+</script>
+
+</body>
+</html>
